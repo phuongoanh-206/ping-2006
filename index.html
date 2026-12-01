@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>越味三境：越南北中南美食全覽</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FAF6F0;
+      --bg-card: #FFFFFF;
+      --text-dark: #2A211C;
+      --text-muted: #6E5D53;
+      --primary-red: #9E2A2B;
+      --accent-gold: #D49A35;
+      --accent-green: #2D5A3C;
+      --border-soft: #E8DFD3;
+      --shadow: 0 10px 30px rgba(42, 33, 28, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      line-height: 1.8;
+    }
+
+    h1, h2, h3, .serif { font-family: 'Noto Serif TC', serif; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 246, 240, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary-red);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 500;
+      font-size: 0.93rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--primary-red); }
+
+    .btn-export {
+      padding: 7px 14px;
+      background: var(--accent-green);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-export:hover { background: #23472F; }
+
+    .lang-btn {
+      padding: 6px 14px;
+      border: 1.5px solid var(--primary-red);
+      border-radius: 999px;
+      color: var(--primary-red) !important;
+      font-weight: 700 !important;
+    }
+
+    .lang-btn:hover {
+      background: var(--primary-red);
+      color: #fff !important;
+    }
+
+    .hero {
+      position: relative;
+      padding: 90px 24px 80px;
+      text-align: center;
+      background-color: #6B2421;
+      background-image: linear-gradient(135deg, rgba(158, 42, 43, 0.9), rgba(45, 90, 60, 0.85));
+      background-size: cover;
+      background-position: center;
+      color: #fff;
+    }
+
+    .hero-content { max-width: 820px; margin: 0 auto; }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      background: rgba(212, 154, 53, 0.25);
+      border: 1px solid var(--accent-gold);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      margin-bottom: 18px;
+      color: #FFE8B6;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      margin-bottom: 18px;
+      line-height: 1.3;
+    }
+
+    .hero p {
+      font-size: 1.06rem;
+      color: #F4ECE1;
+      margin-bottom: 30px;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      padding: 13px 32px;
+      background: var(--accent-gold);
+      color: #2A211C;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 999px;
+    }
+
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 42px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+      color: var(--primary-red);
+      margin-bottom: 12px;
+    }
+
+    .section-header p { color: var(--text-muted); }
+
+    .regions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .region-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .region-tag {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .tag-bac { background: #E9F2EC; color: var(--accent-green); }
+    .tag-trung { background: #FCEAEA; color: var(--primary-red); }
+    .tag-nam { background: #FDF3DF; color: #9C6912; }
+
+    .region-box h3 { font-size: 1.45rem; margin-bottom: 10px; }
+    .region-box p { color: var(--text-muted); font-size: 0.95rem; }
+
+    .helper-banner {
+      background: #FFF9EE;
+      border: 1px dashed var(--accent-gold);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .filter-btn {
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-soft);
+      background: #fff;
+      color: var(--text-dark);
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary-red);
+      color: #fff;
+      border-color: var(--primary-red);
+    }
+
+    .dishes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 28px;
+    }
+
+    .dish-card {
+      background: var(--bg-card);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s;
+    }
+
+    .dish-card:hover { transform: translateY(-5px); }
+
+    .dish-img-wrap {
+      position: relative;
+      height: 230px;
+      overflow: hidden;
+      background: #F1E8DC;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dish-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .img-placeholder {
+      text-align: center;
+      padding: 20px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .dish-region-pill {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--primary-red);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .upload-pill {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(42, 33, 28, 0.85);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .upload-pill:hover { background: var(--primary-red); }
+
+    .dish-body {
+      padding: 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .dish-body h3 { font-size: 1.32rem; margin-bottom: 8px; }
+    .dish-body p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .dish-more {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary-red);
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 18, 15, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 20px;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-card {
+      background: #fff;
+      max-width: 720px;
+      width: 100%;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.25);
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    .modal-img { width: 100%; height: 300px; object-fit: cover; background: #EFE7DC; }
+    .modal-content { padding: 28px; }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.92);
+      color: #2A211C;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    .modal-content h3 { font-size: 1.75rem; color: var(--primary-red); margin-bottom: 10px; }
+
+    .modal-meta {
+      display: inline-block;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-green);
+      background: #E9F2EC;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .modal-detail-list {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-soft);
+      display: grid;
+      gap: 10px;
+      font-size: 0.94rem;
+    }
+
+    footer {
+      background: #2A211C;
+      color: #E8DFD3;
+      text-align: center;
+      padding: 36px 24px;
+      margin-top: 40px;
+    }
+
+    footer p { font-size: 0.9rem; color: #BBAFA4; margin-top: 6px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">🍜 越味三境美食誌</a>
+      <nav class="nav-links">
+        <a href="#regions">三區特色</a>
+        <a href="#dishes">經典美饌</a>
+        <button class="btn-export" id="exportBtn" title="匯出已內嵌所有照片的單一網頁檔">💾 下載含圖完整網頁</button>
+        <a href="index-vi.html" class="lang-btn">Tiếng Việt</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="heroSection">
+    <div class="hero-content">
+      <span class="hero-badge">飲食文化與風土巡禮</span>
+      <h1>品味越南北、中、南三區經典美食</h1>
+      <p>從北越的清雅醇厚、中越的濃郁辛香與宮廷底蘊，到南越鮮甜奔放的熱帶風情——每一道料理，都是越南風土與人情的縮影。</p>
+      <a href="#dishes" class="hero-cta">探索三區經典菜單</a>
+    </div>
+  </section>
+
+  <section id="regions" class="section">
+    <div class="section-header">
+      <h2>北・中・南三區飲食風貌</h2>
+      <p>縱貫南北的地理氣候與歷史人文，孕育出截然不同卻又和諧交融的越南三大飲食流派。</p>
+    </div>
+
+    <div class="regions-grid">
+      <div class="region-box">
+        <span class="region-tag tag-bac">北越料理</span>
+        <h3>清雅醇厚・講究原味</h3>
+        <p>北越菜重視食材本味與湯頭火候，調味內斂平衡、少辣少甜，以骨湯鮮美、優質魚露與傳統香草勾勒出細膩韻味。</p>
+      </div>
+      <div class="region-box">
+        <span class="region-tag tag-trung">中越料理</span>
+        <h3>濃郁辛香・宮廷雅韻</h3>
+        <p>承襲順化皇室飲食傳統並結合海岸山風土，中越料理以層次豐富的辛辣鹹香、豔麗色澤及精巧手工點心著稱。</p>
+      </div>
+      <div class="region-box">
+        <span class="region-tag tag-nam">南越料理</span>
+        <h3>鮮甜奔放・豐饒多元</h3>
+        <p>受惠於湄公河三角洲豐沛物產，南越風味偏愛椰漿與棕櫚糖的溫潤甘甜，並大量搭配各式新鮮生菜與香草一同品嚐。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="dishes" class="section" style="padding-top: 10px;">
+    <div class="section-header">
+      <h2>精選十道越南代表性美饌</h2>
+      <p>點擊每道餐點上的 <strong>📷 選擇圖片</strong> 直接從電腦載入照片，選好後點擊上方 <strong>💾 下載含圖完整網頁</strong> 即可保存。</p>
+    </div>
+
+    <div class="helper-banner">
+      <span>💡 <strong>快速提示：</strong> 可直接選取電腦中的圖片（無需更改檔名），網頁也會自動記住您的圖片！</span>
+      <span id="photoProgress" style="font-weight:700; color: var(--primary-red);"></span>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">全部美食 (10)</button>
+      <button class="filter-btn" data-filter="bac">北越經典</button>
+      <button class="filter-btn" data-filter="trung">中越風味</button>
+      <button class="filter-btn" data-filter="nam">南越美饌</button>
+    </div>
+
+    <div class="dishes-grid" id="dishesGrid"></div>
+  </section>
+
+  <div class="modal-overlay" id="dishModal">
+    <div class="modal-card">
+      <button class="modal-close" id="closeModal" aria-label="關閉">&times;</button>
+      <img src="" alt="" class="modal-img" id="modalImg">
+      <div class="modal-content">
+        <span class="modal-meta" id="modalRegion"></span>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+        <div class="modal-detail-list">
+          <div><strong>主要食材：</strong> <span id="modalIngredients"></span></div>
+          <div><strong>道地品嚐方式：</strong> <span id="modalTaste"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="serif" style="font-size: 1.3rem; color: #fff;">越味三境：越南北中南美食全覽</div>
+    <p>致敬越南傳統飲食文化與匠心美味。</p>
+  </footer>
+
+  <input type="file" id="hiddenFileInput" accept="image/*" style="display:none;" />
+
+  <script>
+    /* DISHES_DATA_START */
+    const dishes = [
+      {
+        id: 2,
+        region: "bac",
+        regionLabel: "北越經典",
+        title: "河內牛肉河粉 (Phở Bò Hà Nội)",
+        img: "images/2.jpg",
+        shortDesc: "越南國菜代表！以牛骨與八角肉桂慢火熬出清澈鮮甜湯頭，搭配滑順河粉、蔥段與金黃酥脆油條。",
+        ingredients: "牛大骨、生熟牛肉片、米製河粉、八角、肉桂、草果、青蔥、香菜、越式油條。",
+        taste: "趁熱先喝一口清甜原湯，再依個人喜好擠入檸檬汁，搭配醃蒜片與生辣椒提味，口感層次分明。"
+      },
+      {
+        id: 3,
+        region: "bac",
+        regionLabel: "北越經典",
+        title: "河內烤肉米線 (Bún Chả)",
+        img: "images/3.jpg",
+        shortDesc: "炭火現烤的焦香肉餅與五花肉片，浸泡在溫熱酸甜的魚露高湯中，佐以冰涼細米線與大量紫蘇香草。",
+        ingredients: "炭烤豬肉餅、米線、醃青木瓜與紅蘿蔔片、生菜、紅紫蘇、薄荷、蒜末與紅辣椒。",
+        taste: "將米線與新鮮香草夾入烤肉湯碗中蘸滿醬汁一同入口，炭香與酸甜爽口完美平衡。"
+      },
+      {
+        id: 4,
+        region: "bac",
+        regionLabel: "北越經典",
+        title: "越式傳統粉捲 (Bánh Cuốn)",
+        img: "images/4.jpg",
+        shortDesc: "將米漿蒸成薄如蟬翼的粉皮，捲入鮮香豬絞肉與木耳餡料，表面撒滿金黃酥脆紅蔥頭酥。",
+        ingredients: "在來米漿、豬絞肉、黑木耳、炸紅蔥頭酥、魚露調配酸甜蘸醬、新鮮香草。",
+        taste: "夾起溫熱滑嫩的粉捲，充分沾取微溫的酸甜辣椒魚露醬汁，入口即化、香氣撲鼻。"
+      },
+      {
+        id: 5,
+        region: "trung",
+        regionLabel: "中越風味",
+        title: "順化牛肉米線 (Bún Bò Huế)",
+        img: "images/5.jpg",
+        shortDesc: "來自古都順化的濃郁滋味！湯頭加入香茅與蝦醬熬煮，微辣鮮香，搭配粗圓米線、牛腱與越式火腿。",
+        ingredients: "粗圓米線、燉牛腱肉、越式火腿、香茅、順化蝦醬、辣油、豆芽菜、紫洋蔥、薄荷葉。",
+        taste: "上桌後擠上新鮮青檸汁，將豆芽與薄荷拌入滾燙橘紅湯頭中，感受奔放辛香的宮廷名麵。"
+      },
+      {
+        id: 7,
+        region: "trung",
+        regionLabel: "中越風味",
+        title: "順化小碗粿 / 萍餅 (Bánh Bèo)",
+        img: "images/7.jpg",
+        shortDesc: "盛裝於精巧小瓷碟中的白嫩蒸米糕，鋪滿金黃蝦鬆、酥脆豬皮與青蔥油，展現細緻的中越手作工藝。",
+        ingredients: "在來米粉漿、乾燥蝦鬆、香酥脆片、蔥油、綠辣椒甜魚露蘸醬。",
+        taste: "先淋上一匙特製甜辣魚露在米糕表面，再用小湯匙沿著碟緣挖起，一次享受軟嫩與酥脆雙重口感。"
+      },
+      {
+        id: 8,
+        region: "trung",
+        regionLabel: "中越・南越名點",
+        title: "越式黃金脆煎餅 (Bánh Xèo)",
+        img: "images/8.jpg",
+        shortDesc: "薑黃米漿煎至金黃薄脆，包裹飽滿鮮蝦、豆芽與蔥花，搭配滿盤翠綠生菜與紫蘇葉享用。",
+        ingredients: "米漿、薑黃粉、椰奶、鮮蝦、豆芽菜、紅蘿蔔絲、生菜、紫蘇、薄荷、小黃瓜。",
+        taste: "撕下一塊酥脆煎餅，用生菜與多種香草包裹起來，再蘸取酸甜魚露醬汁大口咬下，清爽不膩。"
+      },
+      {
+        id: 6,
+        region: "nam",
+        regionLabel: "南越美饌",
+        title: "西貢烤排骨碎米飯 (Cơm Tấm)",
+        img: "images/6.jpg",
+        shortDesc: "粒粒分明的碎米飯搭配炭烤蜜汁豬排、豬皮絲、蒸蛋糕與半熟太陽蛋，是南越最具代表性的國民美食。",
+        ingredients: "碎米飯、炭烤豬排、豬皮絲 (Bì)、越式蒸蛋餅、太陽蛋、蔥油豬油渣、醃白紅蘿蔔絲。",
+        taste: "將濃稠香甜的蒜辣魚露淋在熱飯與烤肉上，搭配酸甜醃菜解膩，每一口都滿足豐盛。"
+      },
+      {
+        id: 1,
+        region: "nam",
+        regionLabel: "南越（全越普及）",
+        title: "越式肉丸法國麵包 (Bánh Mì Xíu Mại)",
+        img: "images/1.jpg",
+        shortDesc: "外皮酥脆、內裡鬆軟的越式法包，抹上香濃肝醬後夾入多汁醬燒肉丸、小黃瓜、醃蘿蔔與新鮮辣椒。",
+        ingredients: "越式短法棍麵包、醬燒豬肉丸、肝醬、小黃瓜片、醃紅白蘿蔔絲、香菜、紅辣椒。",
+        taste: "剛出爐熱騰騰咬下最為美味，肉丸的濃郁肉汁與清脆蔬果完美交融，堪稱街頭美食巔峰。"
+      },
+      {
+        id: 9,
+        region: "nam",
+        regionLabel: "南越・北越皆宜",
+        title: "越式酥炸春捲 (Chả Giò / Nem Rán)",
+        img: "images/9.jpg",
+        shortDesc: "以米紙捲入豬肉、冬粉、木耳與蔬菜絲下鍋炸至金黃酥脆，外皮咔滋作響、內餡鮮美多汁。",
+        ingredients: "越式米紙、豬絞肉、冬粉、黑木耳、紅蘿蔔絲、鮮香草、蒜辣酸甜魚露蘸醬。",
+        taste: "用翠綠生菜與薄荷葉包住炸春捲一同入口，再沾滿蒜末辣椒魚露，酥脆與鮮爽並存。"
+      },
+      {
+        id: 10,
+        region: "nam",
+        regionLabel: "三區傳統甜點",
+        title: "越式傳統甜湯 (Chè Truyền Thống)",
+        img: "images/10.jpg",
+        shortDesc: "色彩繽紛的越式甜品盛宴，涵蓋清香綠扁米甜湯、Q彈紫薯芋圓，以及薑汁椰絲湯圓等經典糖水。",
+        ingredients: "青扁米 (Cốm)、紫薯圓、班蘭凍、綠豆餡糯米圓、老薑糖水、椰肉絲。",
+        taste: "薑汁湯圓適合溫熱品嚐以暖胃；翡翠綠米與芋圓甜湯則冰涼消暑，呈現越南甜點的溫潤魅力。"
+      }
+    ];
+    /* DISHES_DATA_END */
+
+    const STORAGE_KEY = "vn_cuisine_custom_imgs_zh_v1";
+    let savedImages = {};
+    try {
+      savedImages = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    } catch (e) { savedImages = {}; }
+
+    dishes.forEach(d => {
+      if (savedImages[d.id]) d.img = savedImages[d.id];
+    });
+
+    const grid = document.getElementById("dishesGrid");
+    const buttons = document.querySelectorAll(".filter-btn");
+    const modal = document.getElementById("dishModal");
+    const fileInput = document.getElementById("hiddenFileInput");
+    let currentFilter = "all";
+    let pendingDishId = null;
+
+    function updateHeroBg() {
+      const pho = dishes.find(d => d.id === 2);
+      const hero = document.getElementById("heroSection");
+      if (pho && pho.img) {
+        hero.style.backgroundImage = `linear-gradient(135deg, rgba(158, 42, 43, 0.9), rgba(45, 90, 60, 0.85)), url('${pho.img}')`;
+      }
+    }
+
+    function updateProgress() {
+      const readyCount = dishes.filter(d => d.img.startsWith("data:")).length;
+      const el = document.getElementById("photoProgress");
+      if (el) {
+        el.textContent = readyCount > 0 ? `已載入照片：${readyCount}/10 張` : "";
+      }
+    }
+
+    function renderDishes(filter) {
+      currentFilter = filter;
+      grid.innerHTML = "";
+      const filtered = filter === "all" ? dishes : dishes.filter(d => d.region === filter);
+      filtered.forEach(dish => {
+        const card = document.createElement("div");
+        card.className = "dish-card";
+        card.innerHTML = `
+          <div class="dish-img-wrap">
+            <img src="${dish.img}" alt="${dish.title}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="img-placeholder" style="display:none;">
+              🖼️ 尚未載入 <strong>${dish.title}</strong> 的照片<br>請點擊下方 <strong>📷 選擇圖片</strong>！
+            </div>
+            <span class="dish-region-pill">${dish.regionLabel}</span>
+            <button type="button" class="upload-pill" data-id="${dish.id}">📷 選擇圖片</button>
+          </div>
+          <div class="dish-body">
+            <h3>${dish.title}</h3>
+            <p>${dish.shortDesc}</p>
+            <span class="dish-more">查看食材與道地吃法 →</span>
+          </div>
+        `;
+        card.querySelector(".upload-pill").addEventListener("click", (e) => {
+          e.stopPropagation();
+          pendingDishId = dish.id;
+          fileInput.value = "";
+          fileInput.click();
+        });
+        card.querySelector(".dish-body").addEventListener("click", () => openModal(dish));
+        card.querySelector(".dish-img-wrap").addEventListener("click", (e) => {
+          if (!e.target.classList.contains("upload-pill")) openModal(dish);
+        });
+        grid.appendChild(card);
+      });
+      updateProgress();
+      updateHeroBg();
+    }
+
+    fileInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file || pendingDishId === null) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const dataUrl = evt.target.result;
+        const target = dishes.find(d => d.id === pendingDishId);
+        if (target) {
+          target.img = dataUrl;
+          savedImages[target.id] = dataUrl;
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(savedImages));
+          } catch (err) {}
+          renderDishes(currentFilter);
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function openModal(dish) {
+      document.getElementById("modalImg").src = dish.img;
+      document.getElementById("modalImg").alt = dish.title;
+      document.getElementById("modalRegion").textContent = dish.regionLabel;
+      document.getElementById("modalTitle").textContent = dish.title;
+      document.getElementById("modalDesc").textContent = dish.shortDesc;
+      document.getElementById("modalIngredients").textContent = dish.ingredients;
+      document.getElementById("modalTaste").textContent = dish.taste;
+      modal.classList.add("open");
+    }
+
+    document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        buttons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderDishes(btn.dataset.filter);
+      });
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      let html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const dataBlock = "/* DISHES_DATA_START */\n    const dishes = " + JSON.stringify(dishes, null, 2) + ";\n    /* DISHES_DATA_END */";
+      html = html.replace(/\/\* DISHES_DATA_START \*\/[\s\S]*?\/\* DISHES_DATA_END \*\//, () => dataBlock);
+      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "vietnam-cuisine-zh-tw-embedded.html";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    renderDishes("all");
+  </script>
+</body>
+</html>
